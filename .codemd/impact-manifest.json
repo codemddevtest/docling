@@ -1,0 +1,162 @@
+{
+  "base_sha": "8020a63ab69d73335a8f2d50ff5a58f24eca3fb4",
+  "change_source": "compare",
+  "changed_component_count": 5,
+  "changed_components": [
+    ".github",
+    "[root]",
+    "docling",
+    "packages",
+    "tests"
+  ],
+  "changed_file_count": 20,
+  "changed_function_count": 13,
+  "changed_functions": [
+    "docling.backend.asciidoc_backend.AsciiDocBackend._iter_blocks",
+    "docling.backend.xml.mediawiki._tokenizer.Tokenizer._line_has_odd_bold_and_italics",
+    "docling.backend.xml.mediawiki._tokenizer.Tokenizer._parse_bold",
+    "docling.backend.xml.mediawiki._tokenizer.Tokenizer._parse_italics",
+    "docling.backend.xml.mediawiki._tokenizer.Tokenizer._parse_italics_and_bold",
+    "docling.backend.xml.mediawiki._tokenizer.Tokenizer._parse_style_to_eol",
+    "docling.backend.xml.mediawiki_backend.MediaWikiDocumentBackend._convert_article",
+    "docling.utils.api_image_request._post_openai_chat_completion",
+    "docling.utils.api_image_request.api_image_request_streaming",
+    "docling.utils.layout_postprocessor.LayoutPostprocessor._process_regular_clusters",
+    "tests.fakes.openai_compatible.FakeOpenAiApi._completion_response",
+    "tests.fakes.openai_compatible.FakeOpenAiApi._deltas",
+    "tests.fakes.openai_compatible.FakeOpenAiApi._sse"
+  ],
+  "deploy_targets": [],
+  "head_sha": "bae625a44b343d929b9a1e72c1a9007482c6d1fd",
+  "impacted_test_count": 6,
+  "impacted_tests": [
+    "tests/test_api_image_request.py",
+    "tests/test_api_openai_compatible_fake.py",
+    "tests/test_backend_asciidoc.py",
+    "tests/test_backend_mediawiki.py",
+    "tests/test_layout_postprocessor.py",
+    "tests/test_stop_reason.py"
+  ],
+  "lists_truncated": false,
+  "reason": "Some changed source files have no confirmed impacted test; run the repository's full test suite.",
+  "requires_full_suite": true,
+  "schema_version": 1,
+  "test_selection": [
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "docling/backend/asciidoc_backend.py"
+      ],
+      "changed_files_truncated": false,
+      "language": "python",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "tests/test_backend_asciidoc.py"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "docling/utils/api_image_request.py"
+      ],
+      "changed_files_truncated": false,
+      "language": "python",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "tests/test_api_image_request.py"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "docling/utils/layout_postprocessor.py"
+      ],
+      "changed_files_truncated": false,
+      "language": "python",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "tests/test_layout_postprocessor.py"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "docling/utils/stop_reason.py"
+      ],
+      "changed_files_truncated": false,
+      "language": "python",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "tests/test_stop_reason.py"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "tests/test_api_image_request.py"
+      ],
+      "changed_files_truncated": false,
+      "language": "python",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "tests/test_api_image_request.py"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "tests/test_api_openai_compatible_fake.py"
+      ],
+      "changed_files_truncated": false,
+      "language": "python",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "tests/test_api_openai_compatible_fake.py"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "tests/test_backend_asciidoc.py"
+      ],
+      "changed_files_truncated": false,
+      "language": "python",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "tests/test_backend_asciidoc.py"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "tests/test_backend_mediawiki.py"
+      ],
+      "changed_files_truncated": false,
+      "language": "python",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "tests/test_backend_mediawiki.py"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "tests/test_layout_postprocessor.py"
+      ],
+      "changed_files_truncated": false,
+      "language": "python",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "tests/test_layout_postprocessor.py"
+    }
+  ],
+  "unresolved_file_count": 5,
+  "unresolved_files": [
+    "docling/backend/xml/mediawiki/_contexts.py",
+    "docling/backend/xml/mediawiki/_tokenizer.py",
+    "docling/backend/xml/mediawiki_backend.py",
+    "docling/datamodel/base_models.py",
+    "tests/fakes/openai_compatible.py"
+  ]
+}

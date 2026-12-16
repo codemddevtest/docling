@@ -1,0 +1,114 @@
+# Written by CodeMD (codemd.dev) on its own branch to run tests.
+name: CodeMD test run
+'on':
+  push:
+    branches:
+    - codemd-test-runs
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DOCLING_INFERENCE_COMPILE_TORCH_MODELS: 'false'
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+      HF_HUB_DOWNLOAD_TIMEOUT: '90'
+      HF_HUB_ETAG_TIMEOUT: '90'
+      UV_FROZEN: '1'
+      EXAMPLES_HEAVY: ^(asr_pipeline_performance_comparison|batch_convert|chart_extraction|code_formula_granite_docling|granite_vision_table_structure|minimal_asr_pipeline|minimal_vlm_pipeline)\.py$
+      EXAMPLES_UNSUPPORTED_IN_CI: ^(compare_vlm_models|custom_convert|demo_layout_vlm|develop_picture_enrichment|export_multimodal|gpu_standard_pipeline|gpu_vlm_pipeline|granite_docling_v2_500m|granitedocling_repetition_stopping|layout_crop_vlm_granite_docling_v2|minimal|mlx_whisper_example|offline_convert|pictures_description|pictures_description_api|picture_description_api_usage|post_process_ocr_with_vlm|rapidocr_with_custom_models|run_with_formats_html_rendered|run_with_formats_html_rendered_mp|suryaocr_with_custom_models|vlm_page_range_assembly|vlm_pipeline_api_model|xbrl_conversion|epub_conversion|video_pipeline)\.py$
+    steps:
+    - uses: actions/checkout@v4
+      id: codemd_setup_0
+      continue-on-error: true
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+      id: codemd_setup_1
+      continue-on-error: true
+    - name: 'CodeMD: install dependencies'
+      working-directory: ${{ github.workspace }}
+      run: |
+        pip install uv
+        uv sync --all-extras || uv sync
+        if [ -d src ] && [ -n "$(find src -maxdepth 2 -name __init__.py -print -quit)" ]; then
+          echo "PYTHONPATH=$PWD/src${PYTHONPATH:+:$PYTHONPATH}" >> "$GITHUB_ENV"
+        fi
+      id: codemd_setup_2
+      continue-on-error: true
+    - name: 'CodeMD test 1/9: tests/test_backend_asciidoc.py'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 0
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure' || steps.codemd_setup_2.outcome == 'failure') }}
+    - name: 'CodeMD test 2/9: tests/test_api_image_request.py'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 1
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure' || steps.codemd_setup_2.outcome == 'failure') }}
+    - name: 'CodeMD test 3/9: tests/test_layout_postprocessor.py'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 2
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure' || steps.codemd_setup_2.outcome == 'failure') }}
+    - name: 'CodeMD test 4/9: tests/test_stop_reason.py'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 3
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure' || steps.codemd_setup_2.outcome == 'failure') }}
+    - name: 'CodeMD test 5/9: tests/test_api_image_request.py'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 4
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure' || steps.codemd_setup_2.outcome == 'failure') }}
+    - name: 'CodeMD test 6/9: tests/test_api_openai_compatible_fake.py'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 5
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure' || steps.codemd_setup_2.outcome == 'failure') }}
+    - name: 'CodeMD test 7/9: tests/test_backend_asciidoc.py'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 6
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure' || steps.codemd_setup_2.outcome == 'failure') }}
+    - name: 'CodeMD test 8/9: tests/test_backend_mediawiki.py'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 7
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure' || steps.codemd_setup_2.outcome == 'failure') }}
+    - name: 'CodeMD test 9/9: tests/test_layout_postprocessor.py'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 8
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure' || steps.codemd_setup_2.outcome == 'failure') }}
+    - name: 'CodeMD: determine test result'
+      if: always()
+      working-directory: ${{ github.workspace }}
+      run: |-
+        if [ "$CODEMD_SETUP_FAILED" = true ]; then
+          echo "CODEMD_SETUP_FAILED"
+          echo "::warning::Test setup did not complete. No tests ran."
+        else
+          bash .codemd/run-test.sh finalize
+        fi
+        echo "See the CodeMD Impacted Tests check on the source commit for the test results." >> "$GITHUB_STEP_SUMMARY"
+      env:
+        CODEMD_SETUP_FAILED: ${{ steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure' || steps.codemd_setup_2.outcome == 'failure' }}
+    - name: 'CodeMD: keep coverage reports'
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: codemd-coverage-reports
+        path: codemd-reports
+        if-no-files-found: ignore
+        retention-days: 90
